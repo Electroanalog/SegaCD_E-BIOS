@@ -1,5 +1,9 @@
 <a name="top"></a>
 
+<a href="https://www.electroanalog.com">
+  <img src="https://electroanalog.github.io/img/electroanalog_logo.png" alt="Electroanalog" width="270px" />
+</a>
+
 # Sega CD Enhanced BIOS Project
 
 **Hybrid Extended Region-Free BIOS for Sega CD Model 1 & Model 2**
@@ -68,7 +72,7 @@ Independent graphics (GFX) and background music (BGM) engines allow both systems
 
 Integrated OSD indicators provide visual feedback during the startup screen. Model 1 supports electronic tray ejection without restarting the system; Model 2 provides open-lid indication using the same blinking OSD icon.
 
-<table><thead><tr><th>OSD indicator (enlarged)</th><th>Function</th></tr></thead><tbody><tr><td><img alt="Speaker with X" src="images/07-speaker-with-x.png" width="48"/></td><td><strong>MUTE ON</strong><br/>Startup music is muted.</td></tr><tr><td><img alt="Speaker with sound waves" src="images/08-speaker-with-sound-waves.png" width="48"/></td><td><strong>MUTE OFF</strong><br/>Startup music is restored. The MUTE OFF icon is displayed for 2 seconds.</td></tr><tr><td><img alt="Shared tray/lid icon" src="images/09-shared-tray-lid-icon.png" width="48"/></td><td><strong>EJECT (blinking)</strong><br/>Model 1: electronic tray open/eject status. Model 2: open CD lid indication.</td></tr><tr><td><img alt="DISC ID - FLASHBACK" src="images/10-disc-id-flashback.png" width="156"/></td><td><strong>DISC + Text ID</strong><br/>Spinning CD icon with game title or audio CD identification when DISC ID is enabled.</td></tr></tbody></table>
+<table><thead><tr><th>OSD indicator</th><th>Function</th></tr></thead><tbody><tr><td><img alt="Speaker with X" src="images/07-speaker-with-x.png" width="48"/></td><td><strong>MUTE ON</strong><br/>Startup music is muted.</td></tr><tr><td><img alt="Speaker with sound waves" src="images/08-speaker-with-sound-waves.png" width="48"/></td><td><strong>MUTE OFF</strong><br/>Startup music is restored. The MUTE OFF icon is displayed for 2 seconds.</td></tr><tr><td><img alt="Shared tray/lid icon" src="images/09-shared-tray-lid-icon.png" width="48"/></td><td><strong>EJECT (blinking)</strong><br/>Model 1: electronic tray open/eject status. Model 2: open CD lid indication.</td></tr><tr><td><img alt="DISC ID - FLASHBACK" src="images/10-disc-id-flashback.png" width="156"/></td><td><strong>DISC + Text ID</strong><br/>Spinning CD icon with game title or audio CD identification when DISC ID is enabled.</td></tr></tbody></table>
 
 <sub>All indicators are reconstructed from native BIOS bitmap resources, including the DISC palette and proportional title font. The DISC illustration shows one animation frame.</sub>
 
@@ -220,7 +224,7 @@ The original Model 2 BIOS includes native Mega Mouse support, which can cause in
 
 ------------------------------------------------------------------------
 
-## Downloads &amp; Installation
+## Downloads & Installation
 
 Download the IPS patch for your system from the repository’s [Releases](https://github.com/Electroanalog/SegaCD_E-BIOS/releases) section.
 
@@ -229,7 +233,9 @@ Download the IPS patch for your system from the repository’s [Releases](https:
 <tr>
 <th>Target system</th>
 <th>Required OEM BIOS</th>
+<th>OEM ROM CRC32</th>
 <th>E-BIOS version</th>
+<th>Patched ROM CRC32</th>
 <th>Patched ROM checksum</th>
 </tr>
 </thead>
@@ -237,19 +243,27 @@ Download the IPS patch for your system from the repository’s [Releases](https:
 <tr>
 <td>Sega CD Model 1</td>
 <td>v1.10 US</td>
+<td><code>C6D10268</code></td>
 <td>v1.27</td>
+<td><code>ABA959ED</code></td>
 <td><code>DFFD</code></td>
 </tr>
 <tr>
 <td>Sega CD Model 2</td>
 <td>v2.00W US</td>
+<td><code>9F6F6276</code></td>
 <td>v2.27</td>
-<td><code>E919</code></td>
+<td><code>50E9AD33</code></td>
+<td><code>F43F</code></td>
 </tr>
 </tbody>
 </table>
 
-Apply the corresponding IPS patch to an unmodified 128 KiB OEM BIOS ROM in its original file byte order. Verify the patched ROM checksum before use.
+Verify the OEM ROM CRC32 before applying the corresponding IPS patch to an unmodified 128 KiB (131,072 bytes) OEM BIOS ROM in its original, non-byte-swapped file byte order.
+
+After patching, verify both the patched ROM CRC32 and the internal Sega ROM checksum before use.
+
+All CRC32 values are calculated over the entire ROM file in its original byte order.
 
 ------------------------------------------------------------------------
 
@@ -257,11 +271,11 @@ Apply the corresponding IPS patch to an unmodified 128 KiB OEM BIOS ROM in its o
 
 Users are encouraged to try E-BIOS on their own systems using a compatible ROM cartridge, such as the Mega EverDrive, before replacing the original BIOS IC. No hardware modification is required for this initial evaluation.
 
-- Copy the patched BIOS ROM (without byte-swapping) to the cartridge's SD card and launch it using the cartridge's BIOS loading functionality.
-- **Mega EverDrive PRO:** its integrated Mega-CD core allows BIOS evaluation without an external Sega CD, using firmware that supports BIOS execution.
-- **Other Mega EverDrive models:** a compatible cartridge with CD BIOS loading support requires a physical Sega CD connected to the console.
+- **With a physical Sega CD:** copy the patched BIOS ROM (without byte-swapping) to any regular ROM directory on the cartridge's SD card. Select the BIOS file and launch it as a regular ROM. E-BIOS will automatically take control of the connected Sega CD hardware.
 
-Use a physical Sega CD to evaluate hardware-specific features, including Model 1 tray control and Model 2 lid status. When using an attached Sega CD with the PRO, use the external CD BIOS loading function rather than its internal CD game core.
+- **Without a physical Sega CD (Mega EverDrive PRO only):** the integrated Mega-CD core supports BIOS files stored in `/MEGA/bios/`. To use E-BIOS as the default US BIOS, rename the patched ROM to `mcd-us.bin`. Alternatively, place it in an individual CD game directory as `bios.bin`.
+
+A physical Sega CD is required to evaluate hardware-specific features, including Model 1 tray control and Model 2 lid status.
 
 If E-BIOS meets your requirements, it can be permanently integrated into the Sega CD by programming a compatible replacement EPROM.
 
@@ -366,18 +380,25 @@ Functional modules were developed independently and subsequently integrated into
 
 ------------------------------------------------------------------------
 
-## Development Credits
+## Credits
 
-### Electroanalog VICE
+Concept, creative direction, feature design, modular development, system integration and validation by **Electroanalog® VICE** (2026).
 
-Project concept, creative direction, functional design, modular development, integration and validation of the Model 1 v1.27 and Model 2 v2.27 releases.
+Technical contributions regarding audio and graphics compression formats by **Pyke**.
 
-### Pyke
+Based on the original SEGA CD Model 1 v1.10 and Model 2 v2.00W BIOS architectures.
 
-Contributed technical information on the optimization of audio and graphics compression formats, providing the foundation for subsequent project development.
+Development supported by the official **[Mega-CD technical documentation](https://segaretro.org/Mega-CD_official_documentation)**.
 
-### AI-assisted engineering
+SEGA CD v2.00W BIOS disassembly by **[DarkMorford](https://github.com/DarkMorford/scd-bios-disassembly)**, used as a technical reference.
 
-<p>AI was used as an engineering tool to translate the human-defined functional specifications into Motorola 68000 assembly code, assemble the modifications and generate the corresponding IPS patches.<br/>Creative direction, feature design, integration decisions and functional validation remained under human direction.</p>
+AI-assisted engineering was used to translate human-defined specifications into Motorola 68000 assembly code and binary patches under human direction.
+
+### About Electroanalog® VICE
+
+Custom hardware, firmware and electronic circuit development for retro gaming consoles and vintage electronics.  
+Official website: **[www.electroanalog.com](https://www.electroanalog.com)**
+
+---
 
 *SEGA, Sega CD, Mega-CD and 32X are trademarks or registered trademarks of SEGA Corporation. All rights reserved.*
