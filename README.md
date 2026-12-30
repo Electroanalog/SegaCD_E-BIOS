@@ -28,9 +28,12 @@ Region Free support, enhanced input handling and optional customization extend t
 - [Try Sega CD E-BIOS Before Installing](#try-sega-cd-e-bios-before-installing)
 - [Preparing BIOS Images (Byte-Swapping)](#preparing-bios-images-byte-swapping)
 - [Flashing BIOS to IC (Programmers and Adapters)](#flashing-bios-to-ic-programmers-and-adapters)
+- [Troubleshooting - Black Screen / No Boot](#troubleshooting--black-screen--no-boot)
 - [Distribution](#distribution)
 - [Modular Development](#modular-development)
-- [Development Credits](#development-credits)
+- [Credits](#credits)
+
+------------------------------------------------------------------------
 
 
 ------------------------------------------------------------------------
@@ -363,6 +366,22 @@ A successfully programmed and correctly installed EPROM makes E-BIOS available a
 **Important:** An already programmed UV EPROM must be erased with a suitable UV eraser before reuse. Hardware installation may require desoldering or a board-specific adapter; verify compatibility before proceeding.
 
 ------------------------------------------------------------------------
+
+### Troubleshooting - Black Screen / No Boot
+
+Programming the EPROM without the required byte-swapping will typically result in a black screen, preventing the Sega CD from booting.
+
+If this occurs after installation, switch off the console and check the following:
+
+- Verify that the BIOS image was correctly byte-swapped exactly once.
+- Verify that the EPROM was successfully programmed and passed the programmer's verification process.
+- Ensure that the EPROM is correctly oriented and fully inserted into the DIP socket, with no bent or misplaced pins.
+- Inspect all socket solder joints for poor connections, solder bridges or damaged PCB pads.
+
+A black screen does not necessarily indicate a defective BIOS image. Incorrect byte order or hardware installation issues can produce the same symptom.
+
+------------------------------------------------------------------------
+[Back to top](#top)
 
 ## Distribution
 
