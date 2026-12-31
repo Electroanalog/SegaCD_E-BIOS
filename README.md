@@ -262,11 +262,11 @@ Download the IPS patch for your system from the repository’s [Releases](https:
 </tbody>
 </table>
 
-Verify the OEM ROM CRC32 before applying the corresponding IPS patch to an unmodified 128 KiB (131,072 bytes) OEM BIOS ROM in its original, non-byte-swapped file byte order.
+Verify the OEM ROM CRC32 before applying the corresponding IPS patch to an unmodified 128 KiB (131,072 bytes) OEM BIOS ROM.
 
-After patching, verify both the patched ROM CRC32 and the internal Sega ROM checksum before use.
+After patching, verify the CRC32 of the resulting ROM against the corresponding published value.
 
-All CRC32 values are calculated over the entire ROM file in its original byte order.
+All CRC32 values are calculated over the entire ROM file in its original, non-byte-swapped byte order.
 
 ------------------------------------------------------------------------
 
